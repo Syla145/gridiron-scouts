@@ -4,6 +4,7 @@ import { STARTERS, speciesByNo } from '../data/players';
 import { getLang, setLang, t } from '../i18n';
 import { dexMenu, itemName, pickItem, playerLine, squadMenu, useSpray } from '../game/menus';
 import { addPlayer, createPlayer, healPlayer, markSeen, saveGame, state, type ItemId } from '../game/state';
+import { OVERLAY_TILES } from '../gfx/textures';
 import { getUi } from './Hud';
 
 const TILE = 16;
@@ -41,7 +42,12 @@ export class World extends Phaser.Scene {
     this.locked = false;
     this.leaving = false;
     const rows = this.map.rows;
-    rows.forEach((row, y) => [...row].forEach((ch, x) => this.add.image(x * TILE, y * TILE, `tile_${ch}`).setOrigin(0)));
+    rows.forEach((row, y) =>
+      [...row].forEach((ch, x) => {
+        if (OVERLAY_TILES.has(ch)) this.add.image(x * TILE, y * TILE, 'tile_.').setOrigin(0);
+        this.add.image(x * TILE, y * TILE, `tile_${ch}`).setOrigin(0);
+      }),
+    );
 
     for (const def of this.map.npcs) {
       const sprite = this.add.sprite(def.x * TILE, def.y * TILE, `person_${def.look}_${def.facing}_0`).setOrigin(0).setDepth(def.y);
@@ -364,7 +370,7 @@ export class World extends Phaser.Scene {
       });
       const pick = await ui.choose(opts, { cancelable: false, x: 140, y: 180, width: 360 });
       const sp = speciesByNo(STARTERS[pick]);
-      const preview = this.add.image(this.cameras.main.worldView.centerX, this.cameras.main.worldView.centerY - 20, `fighter_${sp.no}_front`).setDepth(200);
+      const preview = this.add.image(this.cameras.main.worldView.centerX, this.cameras.main.worldView.centerY - 20, `fighter_${sp.no}_front`).setDisplaySize(32, 32).setDepth(200);
       const yes = await ui.ask(t('intro.pick', { name: sp.name, type: sp.types.join('/') }), [t('yes'), t('no')]);
       preview.destroy();
       if (yes === 0) chosen = STARTERS[pick];

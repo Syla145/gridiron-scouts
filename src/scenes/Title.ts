@@ -17,12 +17,12 @@ export class Title extends Phaser.Scene {
     for (let i = 0; i < 12; i += 2) g.fillRect(i * 56, 0, 56, H);
     g.fillStyle(0xf2f2f2);
     for (let i = 0; i <= 12; i++) g.fillRect(i * 56, 0, 2, H);
-    this.add.image(W / 2, 92, 'logo').setScale(4);
+    this.add.image(W / 2, 92, 'logo').setDisplaySize(128, 128);
     this.add
       .text(W / 2, 175, 'GRIDIRON SCOUTS', { fontFamily: FONT, fontSize: '52px', fontStyle: 'bold', color: '#f7d046', stroke: '#1d2b53', strokeThickness: 8 })
       .setOrigin(0.5);
     for (const [no, x] of [[1, 170], [4, 320], [6, 470]] as const) {
-      this.add.image(x, 290, `fighter_${no}_front`).setScale(3);
+      this.add.image(x, 290, `fighter_${no}_front`).setDisplaySize(96, 96);
     }
     this.hint = this.add.text(W / 2, H - 24, '', { fontFamily: FONT, fontSize: '16px', color: '#ffffff' }).setOrigin(0.5);
     this.time.delayedCall(50, () => this.menu());

@@ -8,12 +8,14 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check-maps": "node scripts/check-maps.mjs"
+    "check-maps": "node scripts/check-maps.mjs",
+    "sprites": "node scripts/import-sprites.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   }

@@ -34,6 +34,9 @@ function wallBase(ctx: Ctx) {
   px(ctx, 0, 15, 16, 1, 0xb59f74);
 }
 
+// Diese Kacheln sind Objekte mit transparentem Grund; die Welt legt eine Graskachel darunter.
+export const OVERLAY_TILES = new Set(['T', 'f', 'F', 'B']);
+
 function drawTiles(scene: Phaser.Scene) {
   canvasTex(scene, 'tile_.', 16, 16, grass);
   canvasTex(scene, 'tile_,', 16, 16, (c) => {
@@ -48,7 +51,7 @@ function drawTiles(scene: Phaser.Scene) {
     px(c, 12, 8, 1, 2, 0xf2f2f2);
   });
   canvasTex(scene, 'tile_T', 16, 16, (c) => {
-    grass(c);
+    
     px(c, 7, 11, 2, 5, 0x6b4a2b);
     px(c, 3, 2, 10, 9, 0x2f6b2a);
     px(c, 2, 4, 12, 5, 0x2f6b2a);
@@ -62,13 +65,13 @@ function drawTiles(scene: Phaser.Scene) {
     px(c, 9, 10, 5, 1, 0x7fb2f0);
   });
   canvasTex(scene, 'tile_f', 16, 16, (c) => {
-    grass(c);
+    
     px(c, 3, 4, 2, 2, 0xe84a5f);
     px(c, 10, 9, 2, 2, 0xf7d046);
     px(c, 6, 12, 2, 2, 0xffffff);
   });
   canvasTex(scene, 'tile_F', 16, 16, (c) => {
-    grass(c);
+    
     px(c, 0, 6, 16, 2, 0x8a5a2b);
     px(c, 0, 11, 16, 2, 0x8a5a2b);
     px(c, 2, 4, 2, 11, 0x6b4421);
@@ -109,7 +112,7 @@ function drawTiles(scene: Phaser.Scene) {
     for (let x = 1; x < 16; x += 3) px(c, x, 0, 1, 16, 0x6d727b);
   });
   canvasTex(scene, 'tile_B', 16, 16, (c) => {
-    grass(c);
+    
     px(c, 7, 8, 2, 8, 0x6b4421);
     px(c, 2, 2, 12, 7, 0x8a5a2b);
     px(c, 3, 3, 10, 5, 0xd9b97a);

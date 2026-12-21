@@ -94,7 +94,7 @@ export class Battle extends Phaser.Scene {
   }
 
   private makeSide(p: Player, own: boolean): Side {
-    const sprite = this.add.image(own ? 160 : 480, own ? 280 : 175, `fighter_${p.no}_${own ? 'back' : 'front'}`).setScale(own ? 5 : 4);
+    const sprite = this.add.image(own ? 160 : 480, own ? 270 : 175, `fighter_${p.no}_${own ? 'back' : 'front'}`).setDisplaySize(own ? 160 : 128, own ? 160 : 128);
     const bx = own ? 360 : 20;
     const by = own ? 250 : 20;
     const g = this.add.graphics();
@@ -299,7 +299,7 @@ export class Battle extends Phaser.Scene {
     const p = state.party[idx];
     this.participants.add(p);
     this.me.fighter = newFighter(p);
-    this.me.sprite.setTexture(`fighter_${p.no}_back`);
+    this.me.sprite.setTexture(`fighter_${p.no}_back`).setDisplaySize(160, 160);
     await this.refreshBox(this.me, false);
     await new Promise((r) => this.tweens.add({ targets: this.me.sprite, x: 160, duration: 300, onComplete: r }));
     await this.say('battle.go', { name: this.nameOf(this.me) });
@@ -418,7 +418,7 @@ export class Battle extends Phaser.Scene {
         markSeen(next.no);
         this.foe.fighter = newFighter(next);
         this.foe.momentum = 0;
-        this.foe.sprite.setTexture(`fighter_${next.no}_front`).setAlpha(1).setY(175).setX(W + 100);
+        this.foe.sprite.setTexture(`fighter_${next.no}_front`).setDisplaySize(128, 128).setAlpha(1).setY(175).setX(W + 100);
         await this.refreshBox(this.foe, false);
         this.tweens.add({ targets: this.foe.sprite, x: 480, duration: 400 });
         await this.say('battle.coachSends', { coach: this.coach.name, name: this.nameOf(this.foe) });
@@ -436,7 +436,7 @@ export class Battle extends Phaser.Scene {
       const p = state.party[idx];
       this.participants.add(p);
       this.me.fighter = newFighter(p);
-      this.me.sprite.setTexture(`fighter_${p.no}_back`).setAlpha(1).setY(280).setX(-100);
+      this.me.sprite.setTexture(`fighter_${p.no}_back`).setDisplaySize(160, 160).setAlpha(1).setY(270).setX(-100);
       await this.refreshBox(this.me, false);
       this.tweens.add({ targets: this.me.sprite, x: 160, duration: 300 });
       await this.say('battle.go', { name: this.nameOf(this.me) });
@@ -490,7 +490,7 @@ export class Battle extends Phaser.Scene {
     await this.say('battle.offer', { name, item: label });
     const paper = this.add.image(160, 300, 'contract').setScale(3);
     await new Promise((r) => this.tweens.add({ targets: paper, x: 480, y: 170, angle: 360, duration: 500, onComplete: r }));
-    await new Promise((r) => this.tweens.add({ targets: this.foe.sprite, scale: 0.5, alpha: 0, duration: 300, onComplete: r }));
+    await new Promise((r) => this.tweens.add({ targets: this.foe.sprite, scaleX: this.foe.sprite.scaleX / 2, scaleY: this.foe.sprite.scaleY / 2, alpha: 0, duration: 300, onComplete: r }));
     const bonus = this.foe.fighter.confused > 0 || this.foe.fighter.flinch;
     const chance = catchChance(target, factor, bonus);
     // Drei Prüfungen wie ein Zögern: jede muss bestehen
@@ -510,7 +510,7 @@ export class Battle extends Phaser.Scene {
       return true;
     }
     paper.destroy();
-    this.foe.sprite.setScale(4).setAlpha(1);
+    this.foe.sprite.setDisplaySize(128, 128).setAlpha(1);
     await this.say(checks >= 2 ? 'battle.declinedClose' : 'battle.declined', { name });
     return false;
   }
