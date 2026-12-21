@@ -97,16 +97,34 @@ export function setState(s: GameState) {
   setLang(s.lang);
 }
 
+// localStorage kann in eingebetteten Seiten fehlen oder Fehler werfen, daher abgesichert.
+const storage = {
+  get: (): string | null => {
+    try {
+      return localStorage.getItem(SAVE_KEY);
+    } catch {
+      return null;
+    }
+  },
+  set: (v: string) => {
+    try {
+      localStorage.setItem(SAVE_KEY, v);
+    } catch {
+      /* Speichern nicht möglich, Spiel läuft trotzdem weiter */
+    }
+  },
+};
+
 export function saveGame() {
-  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  storage.set(JSON.stringify(state));
 }
 
 export function hasSave(): boolean {
-  return !!localStorage.getItem(SAVE_KEY);
+  return !!storage.get();
 }
 
 export function loadGame(): boolean {
-  const raw = localStorage.getItem(SAVE_KEY);
+  const raw = storage.get();
   if (!raw) return false;
   try {
     setState({ ...newGame('de'), ...JSON.parse(raw) });
