@@ -39,6 +39,7 @@ export function calcDamage(
   rng: () => number = Math.random,
   powerMult = 1,
 ): DamageResult {
+  if (move.effect?.fixed) return { damage: move.effect.fixed, factor: 1, crit: false };
   const physical = move.cat === 'phys';
   const a = effStat(att, physical ? 'kra' : 'tec');
   const d = effStat(def, physical ? 'har' : 'ubs');

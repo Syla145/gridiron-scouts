@@ -10,6 +10,7 @@ export interface MoveEffect {
   confuseChance?: number; // Chance, den Gegner zu verunsichern
   flinchChance?: number; // Chance, dass der Gegner eine Runde aussetzt
   priority?: number; // > 0 = handelt zuerst
+  fixed?: number; // fester Schaden, ignoriert Typen und Werte
   highCrit?: boolean;
 }
 
@@ -44,6 +45,14 @@ const list: Move[] = [
   { id: 'swim', name: { de: 'Swim-Move', en: 'Swim Move' }, type: 'DL', cat: 'tech', power: 55, acc: 100, pp: 20 },
   { id: 'press', name: { de: 'Press-Coverage', en: 'Press Coverage' }, type: 'DB', cat: 'status', power: 0, acc: 100, pp: 15, effect: { foe: { tec: -1 } } },
   { id: 'picksix', name: { de: 'Pick-Six', en: 'Pick Six' }, type: 'DB', cat: 'tech', power: 100, acc: 75, pp: 5 },
+  { id: 'blitz', name: { de: 'Blitz', en: 'Blitz' }, type: 'LB', cat: 'phys', power: 80, acc: 90, pp: 15 },
+  { id: 'hitstick', name: { de: 'Hit-Stick', en: 'Hit Stick' }, type: 'LB', cat: 'phys', power: 70, acc: 95, pp: 15, effect: { flinchChance: 0.1 } },
+  { id: 'zonedrop', name: { de: 'Zonen-Drop', en: 'Zone Drop' }, type: 'LB', cat: 'status', power: 0, acc: 100, pp: 15, effect: { self: { ubs: 1, har: 1 } } },
+  { id: 'seam', name: { de: 'Seam-Route', en: 'Seam Route' }, type: 'TE', cat: 'tech', power: 70, acc: 95, pp: 15 },
+  { id: 'blockroute', name: { de: 'Block und Route', en: 'Block and Release' }, type: 'TE', cat: 'phys', power: 60, acc: 100, pp: 20, effect: { self: { har: 1 } } },
+  { id: 'punt', name: { de: 'Punt', en: 'Punt' }, type: 'K', cat: 'tech', power: 50, acc: 100, pp: 25 },
+  { id: 'feldtor', name: { de: 'Feldtor', en: 'Field Goal' }, type: 'K', cat: 'tech', power: 1, acc: 90, pp: 10, effect: { fixed: 30 } },
+  { id: 'onside', name: { de: 'Onside-Kick', en: 'Onside Kick' }, type: 'K', cat: 'status', power: 0, acc: 100, pp: 10, effect: { foe: { tem: -1 }, self: { tem: 1 } } },
   { id: 'jam', name: { de: 'Jam', en: 'Jam' }, type: 'DB', cat: 'phys', power: 45, acc: 100, pp: 25, effect: { flinchChance: 0.1 } },
 ];
 

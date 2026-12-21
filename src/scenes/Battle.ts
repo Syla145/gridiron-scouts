@@ -361,6 +361,7 @@ export class Battle extends Phaser.Scene {
     if (res.crit) await this.say('battle.crit');
     if (res.factor > 1) await this.say('battle.super');
     if (res.factor < 1) await this.say('battle.weak');
+    await this.applyStages(att, move.effect?.self);
     if (def.fighter.p.hp > 0) {
       await this.applyStages(def, move.effect?.foe);
       if (move.effect?.confuseChance && def.fighter.confused === 0 && Math.random() < move.effect.confuseChance) {

@@ -63,6 +63,16 @@ export const SPECIES: PlayerSpecies[] = [
   S(10, 'Ivo Rask', ['DL'], 'mid', [70, 80, 65, 35, 45, 50], 97, [[1, 'schubser'], [1, 'bullrush'], [9, 'swim'], [15, 'sack']], ['Route 1', 'Route 1']),
   S(11, 'Fenn Albright', ['DB'], 'common', [55, 50, 55, 55, 65, 70], 39, [[1, 'jam'], [6, 'press'], [14, 'picksix']], ['Route 1', 'Route 1']),
   S(12, 'Casimir Lund', ['QB'], 'rare', [60, 50, 45, 85, 75, 60], 12, [[1, 'kurzpass'], [6, 'playaction'], [11, 'bombe']], ['Route 1, selten', 'Route 1, rare']),
+  S(13, 'Jory Haldane', ['TE'], 'mid', [68, 65, 65, 60, 55, 55], 85, [[1, 'schubser'], [5, 'seam'], [10, 'jubel'], [14, 'blockroute']], ['Route 2', 'Route 2']),
+  S(14, 'Silas Brandvold', ['LB'], 'mid', [70, 80, 70, 40, 55, 60], 54, [[1, 'schubser'], [4, 'hitstick'], [9, 'zonedrop'], [13, 'blitz']], ['Route 2', 'Route 2']),
+  S(15, 'Pim van Doorn', ['K'], 'rare', [45, 35, 40, 85, 60, 55], 3, [[1, 'punt'], [5, 'feldtor'], [10, 'onside']], ['Route 2, selten', 'Route 2, rare']),
+  S(16, 'Hollis Quade', ['DL', 'LB'], 'rare', [70, 85, 60, 40, 50, 65], 91, [[1, 'bullrush'], [1, 'hitstick'], [8, 'blitz'], [14, 'sack']], ['Route 2, selten', 'Route 2, rare']),
+  S(17, 'Lennart Brisk', ['RB'], 'common', [58, 62, 50, 50, 50, 72], 26, [[1, 'schubser'], [3, 'stiffarm'], [10, 'spinmove'], [16, 'powerlauf']], ['Route 2', 'Route 2']),
+  S(18, 'Teo Valdane', ['LB'], 'common', [65, 70, 65, 40, 50, 55], 44, [[1, 'schubser'], [5, 'hitstick'], [12, 'zonedrop'], [18, 'blitz']], ['Route 2', 'Route 2']),
+  S(19, 'Aldo Fenwick', ['TE'], 'common', [65, 60, 60, 55, 55, 50], 88, [[1, 'schubser'], [6, 'seam'], [13, 'blockroute']], ['Route 2', 'Route 2']),
+  S(20, 'Quinn Harlowe', ['WR'], 'mid', [55, 55, 45, 70, 60, 85], 17, [[1, 'slant'], [7, 'doppelmove'], [12, 'fang']], ['Route 2', 'Route 2']),
+  S(21, 'Marlon Steeg', ['OL'], 'common', [88, 68, 82, 30, 50, 28], 77, [[1, 'chipblock'], [9, 'mauer'], [15, 'pancake']], ['Route 2', 'Route 2']),
+  S(22, 'Gus Pemberton', ['K'], 'common', [50, 40, 45, 75, 55, 50], 2, [[1, 'punt'], [8, 'feldtor'], [16, 'onside']], ['Route 2', 'Route 2']),
 ];
 
 export const speciesByNo = (no: number): PlayerSpecies => {
