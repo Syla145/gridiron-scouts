@@ -1,1 +1,6 @@
-{}
+{
+ "fighter_1_back": "fighters/1_back.png",
+ "fighter_1_front": "fighters/1_front.png",
+ "fighter_2_back": "fighters/2_back.png",
+ "fighter_2_front": "fighters/2_front.png"
+}

@@ -98,7 +98,7 @@ for (const f of list(join(RAW, 'fighters'))) {
   const m = basename(f).match(/^(\d+)_(front|back)\./i);
   if (!m) { skipped.push(`fighters/${f}`); continue; }
   const no = Number(m[1]);
-  job(`fighter_${no}_${m[2].toLowerCase()}`, join(RAW, 'fighters', f), `fighters/${no}_${m[2].toLowerCase()}.png`, 64);
+  job(`fighter_${no}_${m[2].toLowerCase()}`, join(RAW, 'fighters', f), `fighters/${no}_${m[2].toLowerCase()}.png`, 96);
 }
 
 const peopleFiles = list(join(RAW, 'people'));
